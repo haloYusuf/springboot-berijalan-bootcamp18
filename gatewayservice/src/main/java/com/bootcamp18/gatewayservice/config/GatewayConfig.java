@@ -32,6 +32,17 @@ public class GatewayConfig {
                         })
                         .uri("lb://pokemon-service")
                 )
+                .route("tradeservice", r -> r
+                        .path("/gateway/trade/**")
+                        .filters(f -> {
+                            f.rewritePath(
+                                    "/gateway/trade/(?<segment>.*)",
+                                    "/trade/${segment}"
+                            );
+                            return f;
+                        })
+                        .uri("lb://tradeservice")
+                )
                 .build();
     }
 }

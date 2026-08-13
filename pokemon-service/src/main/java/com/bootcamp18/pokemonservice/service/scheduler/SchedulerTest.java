@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class SchedulerTest {
-    @Scheduled(cron = "${scheduler.test.cron}")
-    public void testScheduler(){
-        System.out.println("Test Scheduler");
-    }
+//    @Scheduled(cron = "${scheduler.test.cron}")
+//    public void testScheduler(){
+//        System.out.println("Test Scheduler");
+//    }
 }

@@ -9,6 +9,7 @@
         <option value="$PROJECT_DIR$/gatewayservice/pom.xml" />
         <option value="$PROJECT_DIR$/pokemon-service/pom.xml" />
         <option value="$PROJECT_DIR$/registryservice/pom.xml" />
+        <option value="$PROJECT_DIR$/tradeservice/pom.xml" />
       </list>
     </option>
   </component>

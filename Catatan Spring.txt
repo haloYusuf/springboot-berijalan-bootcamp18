@@ -18,3 +18,8 @@ Kafka 	-> message broker
 	
 SSE -> Server side event -> 1 arah (Server ngirim -> Client listener) -> notifikasi
 Web Socket -> 2 arah -> (Server ngirim -> Client response) -> chat
+
+Basic Dep:
+Spring Web
+JPA
+Postgresql

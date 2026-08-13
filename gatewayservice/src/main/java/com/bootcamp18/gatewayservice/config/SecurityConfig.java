@@ -41,7 +41,8 @@ public class SecurityConfig {
                         //Endpoint yang butuh token
                         .pathMatchers(
                                 "/gateway/user/rest/v1/user/**",
-                                "/gateway/pokemon/rest/v1/**"
+                                "/gateway/pokemon/rest/v1/**",
+                                "/gateway/trade/rest/v1/**"
                         )
                         .authenticated()
                         //Url apapun kecuali yang dipakaikan permitAll, waji punya token

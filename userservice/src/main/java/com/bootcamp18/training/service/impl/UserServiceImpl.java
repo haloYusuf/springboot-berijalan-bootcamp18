@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Service
-public class UserServiceImpl  implements UserService {
+public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     public UserServiceImpl(UserRepository userRepository) {
@@ -56,5 +56,10 @@ public class UserServiceImpl  implements UserService {
         UserEntity userEntity = userOpt.get();
 
         return new ResDetailUserDto(userEntity.getFirstName() + " " + userEntity.getLastName(), userEntity.getPhoneNumber());
+    }
+
+    @Override
+    public Boolean checkAvailUserId(Long id) {
+        return userRepository.existsById(id);
     }
 }

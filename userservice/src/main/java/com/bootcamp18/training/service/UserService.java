@@ -7,4 +7,5 @@ import com.bootcamp18.training.dto.response.ResDetailUserDto;
 public interface UserService {
     ResCreateUserDto createUser(ReqCreateuserDto reqCreateuserDto);
     ResDetailUserDto getDetailUser(Long currentId, Long id);
+    Boolean checkAvailUserId(Long id);
 }

@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="registryservice" />
+        <module name="tradeservice" />
         <module name="bootcamp18" />
         <module name="userservice" />
         <module name="gatewayservice" />
@@ -27,6 +28,7 @@
       <module name="gatewayservice" options="-parameters" />
       <module name="pokemon-service" options="-parameters" />
       <module name="registryservice" options="-parameters" />
+      <module name="tradeservice" options="-parameters" />
       <module name="userservice" options="-parameters" />
     </option>
   </component>

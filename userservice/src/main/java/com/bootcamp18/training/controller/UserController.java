@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/rest/v1/users")
+@RequestMapping("/rest/v1/user")
 public class UserController {
     private final UserService userService;
 
@@ -18,20 +18,21 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping("/register")
-    public ResponseEntity<BaseResponse<ResCreateUserDto>> registerUser(@Valid @RequestBody ReqCreateuserDto reqCreateuserDto){
-        ResCreateUserDto resCreateUserDto = userService.createUser(reqCreateuserDto);
-        BaseResponse<ResCreateUserDto> response = new BaseResponse<>();
-        response.setData(resCreateUserDto);
-        return ResponseEntity.ok(response);
-    }
-
-    @GetMapping("/{id}")
+    @GetMapping("current/{id}")
     public ResponseEntity<BaseResponse<ResDetailUserDto>> getUserById(@PathVariable Long id, @RequestHeader("X-User-Id") Long currentId) {
         ResDetailUserDto resDetailUserDto = userService.getDetailUser(currentId, id);
         BaseResponse<ResDetailUserDto> response = new BaseResponse<>();
         response.setMessage("Success get user by id");
         response.setData(resDetailUserDto);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/exist/{id}")
+    public ResponseEntity<BaseResponse<Boolean>> checkExistUser(@PathVariable Long id) {
+        Boolean res = userService.checkAvailUserId(id);
+        BaseResponse<Boolean> response = new BaseResponse<>();
+        response.setMessage("Success check user");
+        response.setData(res);
         return ResponseEntity.ok(response);
     }
 
