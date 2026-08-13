@@ -1,0 +1,20 @@
+db: username => postgres, pass => password123
+
+connect db:
+sudo -U postgres psql
+
+eureka-server -> deliver eureka
+eureka-client -> consume eureka
+
+Alur:
+Req -> filter/middleware -> lanjut? -> AOP -> lanjut? -> BE proses -> AOP -> Resp
+				|		|	       		      ^
+				----------------------------------------------|
+
+Redis 	-> cache dengan server tambahan
+Kafka 	-> message broker
+	-> Broker => Server
+	-> Client => Client
+	
+SSE -> Server side event -> 1 arah (Server ngirim -> Client listener) -> notifikasi
+Web Socket -> 2 arah -> (Server ngirim -> Client response) -> chat

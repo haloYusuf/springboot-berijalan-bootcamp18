@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: gatewayservice
+server:
+  servlet:
+    context-path: /gateway
+  port: 9139
+
+jwt:
+  secret: KJEWFWEJNRWJRIORJK3N4J2423134LK13NKFDSN34204JFSDFSKLFKSNUO234234
+  expiration: 86400000
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+security:
+  headers:
+    apiKey: 123456
