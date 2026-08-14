@@ -78,8 +78,20 @@ public class UserPokemonServiceImpl implements UserPokemonService {
         String key = "user:pokemon:" + userId;
         Object cached = redisTemplate.opsForValue().get(key);
         if(cached != null){
-            return (List<ResUserPokemonDto>) cached;
+            List<ResUserPokemonDto> data = (List<ResUserPokemonDto>) cached;
+            if(rarity != null) {
+                List<ResUserPokemonDto> filtered = data.stream()
+                        .filter(v -> v.getPokemonRarity().equals(rarity))
+                        .toList();
+
+                if(filtered.isEmpty()) {
+                    throw new NotFoundException("Data tidak ditemukan!");
+                }
+                return filtered;
+            }
+            return data;
         }
+
         if(userId == null){
             throw new BadRequestException("user tidak valid!");
         }
